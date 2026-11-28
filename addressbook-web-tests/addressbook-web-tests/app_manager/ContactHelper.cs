@@ -543,10 +543,10 @@ namespace WebAddressbookTests
 
 			return formatContactDetails; }
 
-			public ContactData GetFullInformationFromEditForm(int index)
+			public ContactData GetFullInformationFromEditForm(string contactId)
 		{
 			manager.Navigator.GoToContacts();
-			InitContactModification(0);
+			InitContactModification(contactId);
 			string firstname = driver.FindElement(By.Name("firstname")).GetAttribute("value");
 			string lastname = driver.FindElement(By.Name("lastname")).GetAttribute("value");
 			string middlename = driver.FindElement(By.Name("middlename")).GetAttribute("value");
@@ -600,7 +600,26 @@ namespace WebAddressbookTests
 
 		}
 
-			
-			
+
+		public ContactData GetNotFormatContactInformationFromDetails(string contactId)
+		{
+			manager.Navigator.GoToContacts();
+			ViewContactDetails(contactId);
+
+			string fio = driver.FindElement(By.CssSelector("div#content b")).Text; // отдельно ФИО
+
+
+			string contactDetails = driver.FindElement(By.CssSelector("div#content")).Text; // все, что есть в контенте
+
+			return new ContactData(null, null)
+			{
+				FIO = fio,
+				ContactDetails = contactDetails
+
+			};
+		}
+		
+
+
 	}
 }

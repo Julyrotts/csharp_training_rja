@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using LinqToDB.Mapping;
+using OpenQA.Selenium.BiDi.BrowsingContext;
 
 namespace WebAddressbookTests
 {
@@ -245,29 +246,108 @@ namespace WebAddressbookTests
 					Home+Mobile+Work+Email+Email2+Email3+Homepage+
 					Bday.Replace("-", "").Replace("0", "") + Bmonth.Replace("-", "") + Byear+
 					Aday.Replace("-", "").Replace("0", "") + Amonth.Replace("-", "") + Ayear).Trim(); */
+					string home = "";
+					string mobile = "";
+					string work = "";
 
+					if (Home != null && Home != "")
+					{ home = "H: " + Home; }
+					if (Work != null && Work != "")
+					{ work = "W: " + Work; }
+					if (Mobile != null && Mobile != "")
+					{ mobile = "M: " + Mobile; }
+
+					int intByear = 0;
+					string byear = "";
+					if (Byear != "" || Byear!=null)
+					{ if (int.TryParse(Byear, out intByear))
+						{
+							// Преобразование прошло успешно
+							if (intByear > 1876 && intByear <= DateTime.Now.Year)
+							{
+								int age = DateTime.Now.Year - intByear;
+								byear = " " + Byear + " (" + age + ")";
+							}
+							else { byear = " " + Byear; }
+						}
+						else
+						{
+							// Обработка ошибки: строка не является числом
+							byear = " " + Byear;
+						} }
+
+					int intAyear = 0;
+					string ayear = "";
+					if (Ayear != "" || Ayear != null)
+					{
+						if (int.TryParse(Ayear, out intAyear))
+						{
+							// Преобразование прошло успешно
+							if (intAyear > 1876 && intAyear <= DateTime.Now.Year)
+							{
+								int age = DateTime.Now.Year - intAyear;
+								ayear = " "+Ayear + " (" + age + ")";
+							}
+							else {  ayear = " " + Ayear; }
+
+						}
+						else
+						{
+							// Обработка ошибки: строка не является числом
+							ayear = " "+Ayear;
+						}
+					}
+
+					
 					string formatBdate= "";
 					string formatAdate = "";
 					string formatPhones = "";
 					string formatEmail = "";
 
 					if (Bday != "0" || Bmonth != "-" || Byear != "")
-					{ formatBdate = "\r\n" + "Birthday"+ Bday.Replace("-", "").Replace("0", "")+" " + Bmonth.Replace("-", "") + Byear; } // если что-то от ДР существует, пишем в одну строку
+					{ formatBdate = "\r\n" + "Birthday"+ DayPoint(Bday.Replace("-", "").Replace("0", ""))+ MonthShift(Bmonth.Replace("-", "")) + byear; } // если что-то от ДР существует, пишем в одну строку
+
+					if (formatBdate != "" && Homepage != "")
+					{ formatBdate = "\r\n" + formatBdate; }
+
+					//	if (formatBdate == "" && formatAdate != "")
+					//	{ formatBdate = "\r\n"; }
 
 					if (Aday != "0" || Amonth != "-" || Ayear != "")
-					{ formatAdate = "\r\n" + "Anniversary" + Aday.Replace("-", "").Replace("0", "")+" " + Amonth.Replace("-", "") + Ayear; } // если что-то от годовщины существует, пишем в одну строку
-					
+					{ formatAdate = "\r\n" + "Anniversary" + DayPoint(Aday.Replace("-", "").Replace("0", ""))+ MonthShift(Amonth.Replace("-", "")) + ayear; } // если что-то от годовщины существует, пишем в одну строку
+
+					if (formatBdate == "" && formatAdate != "")
+					{ formatBdate = "\r\n"; }
+
 					if (Home != "" || Mobile != "" || Work != "")
-					{ formatPhones = "\r\n" + Home + "\r\n" + Mobile + "\r\n" + Work; } // если хоть 1 тел существует, блок есть
+					{ formatPhones = "\r\n" + CleanUpDetails(home) + CleanUpDetails(mobile) + CleanUpDetails(work); } // если хоть 1 тел существует, блок есть
 
 					if (Email != "" || Email2 != "" || Email3 != "")
-					{ formatEmail = "\r\n" + Email + "\r\n" + Email2 + "\r\n" + Email3; } // если хоть 1 мейл существует, блок есть
+					{ formatEmail = CleanUpDetails(Email)+ CleanUpDetails(Email2) + CleanUpDetails(Email3); } // если хоть 1 мейл существует, блок есть
+
+					if (formatEmail !="" && formatPhones != "") 
+					{ formatEmail = "\r\n"+ formatEmail; }
 
 					if (formatPhones=="" && (formatEmail!="" || Homepage!="" || formatBdate!=""|| formatAdate!=""))
 					{ formatPhones = "\r\n"; }
+					
+					if ((formatPhones == "\r\n" && formatEmail == "" && Homepage == ""&& formatBdate == "\r\n")
+					||(Homepage == "" && formatBdate == "\r\n"))
+					{ 	formatBdate = "";					}
+
+					string homepage = "";
+					if (Homepage != null && Homepage != "")
+					{ homepage = "\r\nHomepage:\r\n" + Homepage; }
+					
+					if (homepage=="" && (formatBdate!="")||(homepage == "" && formatBdate == "" && formatAdate != ""))
+					{ homepage = "\r\n"; }
+					if (homepage == "\r\n" && (formatPhones == "\r\n"|| formatPhones == "") && formatEmail == "")
+					{  homepage = ""; }
+					if (Homepage != "" && (formatPhones!= "\r\n" || formatPhones != "") && formatEmail == "")
+					{ homepage = "\r\n" + homepage; }
 
 					return (FIO + CleanUpDetails(Nickname) + CleanUpDetails(Title) + CleanUpDetails(Company) + CleanUpDetails(Address) 
-					+ formatPhones + formatEmail + CleanUpDetails(Homepage) + formatBdate + formatAdate).Trim();
+					+ formatPhones + formatEmail + homepage + formatBdate + formatAdate).Trim();
 				}
 
 			}
@@ -280,9 +360,16 @@ namespace WebAddressbookTests
 			if (info == null || info == "") { return ""; }			
 			return "\r\n" + info;			
 		}
-
-
-
+		public string DayPoint(string day)
+		{
+			if (day == null || day == "") { return ""; }
+			return " "+day+".";
+		}
+		public string MonthShift(string month)
+		{
+			if (month == null || month == "") { return ""; }
+			return " " + month;
+		}
 
 		public bool Equals(ContactData other)
 		{
@@ -328,32 +415,7 @@ namespace WebAddressbookTests
 			{ return (from c in db.Contact.Where(x=> x.Deprecated == null) select c).ToList(); }
 			//{ return (from c in db.Contact select c).ToList(); }
 		}
-
-
-		public int Age(DateTime birthDate, DateTime referenceDate)
-		{
-			// Если referenceDate не передали, берём сегодняшнюю дату
-			referenceDate = DateTime.Today;
-
-			// Проверяем, не может ли дата рождения быть в будущем
-			if (referenceDate < birthDate)
-			{
-				throw new ArgumentException("Дата рождения не может быть в будущем");
-			}
-
-			// Вычисляем разницу в годах
-			int age = referenceDate.Year - birthDate.Year;
-
-			// Корректируем результат: если день рождения ещё не наступил в этом году, уменьшаем возраст на 1
-			if (referenceDate.Month < birthDate.Month ||
-				(referenceDate.Month == birthDate.Month && referenceDate.Day < birthDate.Day))
-			{
-				age--;
-			}
-
-			return age;
-		}
-
+			
 
 	}
 }

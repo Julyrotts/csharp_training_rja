@@ -47,14 +47,17 @@ namespace WebAddressbookTests
 			List<ContactData> tableContacts = ContactData.GetAll();
 			ContactData tcontact = tableContacts[0];
 
-			ContactData fromDetail = app.Contact.GetContactInformationFromDetails(tcontact.Id);
-			ContactData fromFullForm = app.Contact.GetFullInformationFromEditForm(0);
+			//ContactData fromDetail = app.Contact.GetContactInformationFromDetails(tcontact.Id);
+			ContactData fromDetail = app.Contact.GetNotFormatContactInformationFromDetails(tcontact.Id);
+			ContactData fromFullForm = app.Contact.GetFullInformationFromEditForm(tcontact.Id);
+
 
 
 			// проверка
-			
+			string fff = fromFullForm.ContactDetails;
+
 			Assert.AreEqual(fromDetail.FIO, fromFullForm.FIO);
-			Assert.AreEqual(fromDetail.ContactDetails, fromFullForm.ContactDetails);
+			Assert.AreEqual(fromDetail.ContactDetails, fff);
 
 		}
 
