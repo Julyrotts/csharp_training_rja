@@ -23,8 +23,13 @@ namespace WebAddressbookTests
 		public void RemovingContactFromGroup()
 		{
 
+			// если надо контакт, создаем
+			app.Contact.IsNeedToContactCreate();
+			// если надо группу, создаем
+			app.Groups.IsNeedToGroupCreate();
+
 			//IsNeedToAddContactToGroup();
-		   GroupData group = GroupData.GetAll()[0];
+			GroupData group = GroupData.GetAll()[0];
 
 			List<GroupData> groups = GroupData.GetAll();
 			int emptyGroupContacts = (group.GetContacts()).Count;

@@ -21,8 +21,14 @@ namespace WebAddressbookTests
 
 		[Test]
 		public void AddingContactToGroup()
-	{ 
-		GroupData group = GroupData.GetAll()[0];
+	{
+
+			// если надо контакт, создаем
+			app.Contact.IsNeedToContactCreate();
+			// если надо группу, создаем
+			app.Groups.IsNeedToGroupCreate();
+
+			GroupData group = GroupData.GetAll()[0];
 
 		List<ContactData> oldGroupContacts = group.GetContacts(); // получить начальный список контактов в группе
 
