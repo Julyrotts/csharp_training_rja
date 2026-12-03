@@ -50,9 +50,51 @@ namespace addressbook_tests_white
 						
 			//Keyboard.Instance.PressSpecialKey(KeyboardInput.SpecialKeys.RETURN);
 			ContactSaveAndCloseDialog(dialog); // равнозначно нажатию ENTER
-			contactCache = null;
+			contactCache = null; // сбросить кеш
 		}
 
+		public void Remove(ContactData toBeRemoved)
+		{
+			Table contactTable = manager.MainWindow.Get<Table>(SearchCriteria.ByAutomationId("uxAddressGrid"));
+			List<TableRow> contactTableRows = contactTable.Rows;
+			TableRow toRemoveContact = null;			
+
+			foreach (TableRow contactrow in contactTableRows)
+			{
+				bool find = false;
+				string firstname = toBeRemoved.Firstname;
+				if (toBeRemoved.Firstname == "")
+				{firstname = "(не определено)"; }
+				string lastname = toBeRemoved.Lastname;
+				if (toBeRemoved.Lastname == "")
+				{ lastname = "(не определено)"; }
+				// получить ячейку  и считать текст
+				//string cellText = contactrow.Cells.Text;
+				TableCells cells = contactrow.Cells;
+				//int i;
+				if ((cells[0].Value).ToString() == firstname )
+				{
+					if ((cells[1].Value).ToString() == lastname)
+					{
+						contactrow.Click();
+						find = true;
+						
+					}
+				}
+				if (find) { break; }
+			}
+
+			//var toRemoveFirstname = manager.MainWindow.Get(SearchCriteria.ByText(toBeRemoved.Firstname)); // Находим по имени
+																											  // проверить фамилию
+			//	toRemoveContact.Click();
+
+				manager.MainWindow.Get<Button>("uxDeleteAddressButton").Click();
+				Window submit = manager.MainWindow.ModalWindow("Question");
+				// 592304 - кнопка Дa
+				submit.Get<Button>(SearchCriteria.ByText("Yes")).Click();
+				contactCache = null; // сбросить кеш
+			}
+		
 
 
 		private List<ContactData> contactCache = null;
