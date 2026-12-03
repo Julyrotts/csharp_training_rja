@@ -38,16 +38,16 @@ namespace addressbook_tests_white
 			app.Groups.Remove(toBeRemoved.Name);
 
 			// проверка
-			//Assert.AreEqual(oldGroups.Count - 1, app.Groups.GetGroupCount());
+			
 
 			List<GroupData> newGroups = app.Groups.GetGroupList();
-
+			Assert.AreEqual(oldGroups.Count - 1, newGroups.Count);
 			//oldGroups.Remove(toBeRemoved); // гбрать группу (уточнить механизм в документации!!!)
 			oldGroups.RemoveAt(0);
 			oldGroups.Sort();
 			newGroups.Sort();
 
-
+			
 			Assert.AreEqual(oldGroups, newGroups);
 									
 
