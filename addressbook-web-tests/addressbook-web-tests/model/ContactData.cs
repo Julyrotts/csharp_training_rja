@@ -207,7 +207,6 @@ namespace WebAddressbookTests
 		{
 			get {	return new_group;	}
 			set	{	new_group = value;	}
-
 		}
 
 
@@ -217,7 +216,6 @@ namespace WebAddressbookTests
 			{
 				if (fio != null) { return fio; }
 				else { return (CleanUpFIO(Firstname) + CleanUpFIO(Middlename) + CleanUpFIO(Lastname)).Trim(); }
-
 			}
 
 			set { fio = value; }
@@ -415,7 +413,20 @@ namespace WebAddressbookTests
 			{ return (from c in db.Contact.Where(x=> x.Deprecated == null) select c).ToList(); }
 			//{ return (from c in db.Contact select c).ToList(); }
 		}
-			
+
+		public List<GroupData> GetGroups() // к каким группам относится контакт
+		{
+			using (AddressbookDB db = new AddressbookDB())
+			{
+				return (from g in db.Groups
+						from gcr in db.GCR.Where(p => p.GroupId == g.Id && p.ContactId == Id && g.Deprecated == "0000-00-00 00:00:00")
+						select g).Distinct().ToList();
+			}
+
+			//.Where(x => x.Deprecated == "0000-00-00 00:00:00"
+		}
+
+
 
 	}
 }

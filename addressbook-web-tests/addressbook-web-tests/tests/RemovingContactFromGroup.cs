@@ -39,14 +39,11 @@ namespace WebAddressbookTests
 			if (group_whith_contacts.Count != 0) // если есть группы с контактами взять первую попавшуюся
 
 			{ group = group_whith_contacts[0]; }
-			else // если нет групп с контактами, надо добавить
+			else // если нет групп с контактами, надо добавить СВОБОДНЫЙ котакт
 			{
 				ContactData free_contact = ContactData.GetAll().First();
 				app.Contact.AddContactToGroup(free_contact, group); 
-
-				}
-
-
+			}
 
 
 			List<ContactData> oldGroupContacts = group.GetContacts(); // получить начальный список контактов в группе

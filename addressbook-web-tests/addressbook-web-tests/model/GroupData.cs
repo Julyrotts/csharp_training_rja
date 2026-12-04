@@ -32,6 +32,8 @@ namespace WebAddressbookTests
 
 		[Column(Name = "group_id"), PrimaryKey, Identity, NotNull]
 		public string Id { get; set; }
+		[Column(Name = "deprecated")]
+		public string Deprecated { get; set; } // удален или нет в БД
 
 		public bool Equals(GroupData other)
 		{
