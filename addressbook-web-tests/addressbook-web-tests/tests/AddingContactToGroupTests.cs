@@ -29,28 +29,14 @@ namespace WebAddressbookTests
 			app.Groups.IsNeedToGroupCreate();			
 			GroupData group = GroupData.GetAll()[0];
 		   List<ContactData> oldGroupContacts = group.GetContacts(); // получить начальный список контактов в группе
-			ContactData contact = null;
-			// пройти по списку и найти есть ли свободный контакт	
-			List<ContactData> contacts = ContactData.GetAll(); //.Except(oldGroupContacts);		
-			bool fit = false;
-			List<GroupData> cd = contacts[0].GetGroups();
-			foreach (ContactData cont in contacts)
-			{
-				int isContactFree = cont.GetGroups().Count;
-				//GroupData isContactFree = contact.GetGroups(); //.Count;
-				if (isContactFree==0)
-			{ fit = true; }
-				if (fit == true) 
-				{
-				contact= cont;
-				break; }
-			}
-			if (fit == false)
+			ContactData contact = app.Contact.GetFreeContact();		// пройти по списку и найти есть ли свободный контакт	
+			
+			if (contact == null)
 			{
 				ContactData newCont = new ContactData("надо имя", "надо фамилию");
 				app.Contact.Create(newCont);
 				contact = newCont; 
-				}
+			}
 
 			//ContactData contact = ContactData.GetAll().Except(oldGroupContacts).First();
 

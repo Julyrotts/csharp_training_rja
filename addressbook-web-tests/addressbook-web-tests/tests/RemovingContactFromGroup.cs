@@ -22,14 +22,15 @@ namespace WebAddressbookTests
 		[Test]
 		public void RemovingContactFromGroup()
 		{
-
 			// если надо контакт, создаем
 			app.Contact.IsNeedToContactCreate();
 			// если надо группу, создаем
 			app.Groups.IsNeedToGroupCreate();
 
-			//IsNeedToAddContactToGroup();
-			GroupData group = GroupData.GetAll()[0];
+			// пройти по группам и найти группу с контактами
+			GroupData group = app.Groups.GetGroupWhithContacts();  // Второй способ получить группу с контактаминиже
+
+			// если все группы пустые, добавить сперва контакт в группу			
 
 			List<GroupData> groups = GroupData.GetAll();
 			int emptyGroupContacts = (group.GetContacts()).Count;
@@ -44,7 +45,6 @@ namespace WebAddressbookTests
 				ContactData free_contact = ContactData.GetAll().First();
 				app.Contact.AddContactToGroup(free_contact, group); 
 			}
-
 
 			List<ContactData> oldGroupContacts = group.GetContacts(); // получить начальный список контактов в группе
 

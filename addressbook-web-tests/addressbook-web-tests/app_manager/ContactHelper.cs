@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -618,8 +619,24 @@ namespace WebAddressbookTests
 
 			};
 		}
-		
 
+		public ContactData GetFreeContact ()
+		{// пройти по списку и найти есть ли свободный контакт	не в группе
+		List<ContactData> contacts = ContactData.GetAll(); //.Except(oldGroupContacts);	
+		ContactData contact = null;	
+		bool fit = false;
+			foreach (ContactData cont in contacts)
+			{
+				int isContactFree = cont.GetGroups().Count;
+				//GroupData isContactFree = contact.GetGroups(); //.Count;
+				if (isContactFree==0)
+				{ fit = true; }
+				if (fit == true) 
+				{contact= cont;
+				break; }
+			}
+			return contact;
+			}
 
 	}
 }

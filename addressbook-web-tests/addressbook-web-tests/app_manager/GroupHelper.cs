@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Google.Protobuf.WellKnownTypes;
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Firefox;
@@ -162,18 +163,30 @@ namespace WebAddressbookTests
 				{
 					groupCache.Add(new GroupData(element.Text)
 					{ Id = element.FindElement(By.TagName("input")).GetAttribute("value") });
-
 				}
-		}
-					
-			return new List<GroupData>(groupCache);
-			
+		}					
+			return new List<GroupData>(groupCache);			
 		}
 
 		public int GetGroupCount()  // сколько элементов в списке
-
+		{	return driver.FindElements(By.CssSelector("span.group")).Count;	}
+		public GroupData GetGroupWhithContacts()
 		{
-			return driver.FindElements(By.CssSelector("span.group")).Count;
+			GroupData group = null;
+			List<GroupData> groups = GroupData.GetAll();
+			bool fit = false;
+			foreach (GroupData gr in groups)				
+			{
+				int isGroupFree = gr.GetContacts().Count;
+				if (isGroupFree != 0)
+				{ fit = true; }
+				if (fit == true)
+				{
+					group = gr;
+					break;
+				}
+			}
+			return group;
 		}
 	}
 
