@@ -1,0 +1,57 @@
+﻿using System;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using NUnit.Framework;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+//using LinqToDB;
+
+
+namespace mantis_tests 
+{
+	[TestFixture]
+	public class AccountCreationTests : TestBase
+	{
+		[TestFixtureSetUp]
+
+		public void SetupConfig()
+		{
+			app.FTP.BackupFile("/config_inc.php");
+			using (Stream localFile = File.Open("config_inc.php", FileMode.Open)) 
+			{
+				app.FTP.Upload("/config_inc.php", localFile);
+
+
+			}
+			
+		}
+
+		[Test]
+		public void TestAccountRegistration()
+		{
+			AccountData account = new AccountData()
+			{
+				Name = "testuser",
+				Password = "password",
+				Email = "testuser@localhost.localdomain" };
+
+			//app.James.Verify(account);
+			app.James.Delete(account);
+			app.James.Add(account);
+			//Assert.IsTrue(app.James.Verify(account));
+			app.Registration.Register(account);
+
+		}
+
+		[TestFixtureTearDown]
+		public void RestoreConfig()
+		{
+			app.FTP.RestoreBackupFile("/config_inc.php");
+			
+		}
+
+	}
+}
