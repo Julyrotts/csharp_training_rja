@@ -44,7 +44,7 @@ namespace mantis_tests
 		}
 		public void SubmitPasswordForm()
 		{
-			driver.FindElement(By.ClassName("button")).Click();
+			driver.FindElement(By.CssSelector("button[type='submit']")).Click();
 			return ;
 		}
 

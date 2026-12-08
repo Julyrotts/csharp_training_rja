@@ -34,9 +34,9 @@ namespace mantis_tests
 		{
 			AccountData account = new AccountData()
 			{
-				Name = "testuser",
-				Password = "password",
-				Email = "testuser@localhost.localdomain" };
+				Name = "testuser3",
+				Password = "password3",
+				Email = "testuser3@localhost.localdomain" };
 
 			//app.James.Verify(account);
 			app.James.Delete(account);
