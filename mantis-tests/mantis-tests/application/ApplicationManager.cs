@@ -32,6 +32,7 @@ namespace   mantis_tests
 			Mail = new MailHelper(this);
 			Project = new ProjectHelper(this);
 			Login = new LoginHelper(this);
+			Menu = new ManagementMenuHelper(this);
 		}
 
 
@@ -56,6 +57,16 @@ namespace   mantis_tests
 		public MailHelper Mail { get; set; }
 		public ProjectHelper Project { get; set; }
 		public LoginHelper Login { get; set; }
+		public ManagementMenuHelper Menu { get; set; }
+
+		/*public void ClickSubmit()
+		{
+			driver.FindElement(By.CssSelector("button[type='submit']")).Click();
+		}
+		public void OpenMainPage()
+		{
+			Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+		}*/
 
 		// деструктор
 		~ApplicationManager()

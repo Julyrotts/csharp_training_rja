@@ -37,5 +37,17 @@ namespace mantis_tests
 			return builder.ToString();
 		}
 
+		public void SetupLogin()   // предустановки для тестов
+		{
+			AccountData account = new AccountData()
+			{
+				Name = "Administrator",
+				Password = "root",
+				Email = "adm@localhost.localdomain"
+			};
+			app.Login.Login(account);
+
+		}
+
 	}
 }

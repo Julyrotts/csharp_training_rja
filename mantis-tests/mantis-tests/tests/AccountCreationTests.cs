@@ -23,10 +23,7 @@ namespace mantis_tests
 			using (Stream localFile = File.Open("config_inc.php", FileMode.Open)) 
 			{
 				app.FTP.Upload("/config_inc.php", localFile);
-
-
-			}
-			
+			}			
 		}
 
 		[Test]
@@ -34,23 +31,21 @@ namespace mantis_tests
 		{
 			AccountData account = new AccountData()
 			{
-				Name = "testuser3",
-				Password = "password3",
-				Email = "testuser3@localhost.localdomain" };
+				Name = "projectmaker",
+				Password = "pass",
+				Email = "projectmaker@localhost.localdomain" };
 
 			//app.James.Verify(account);
 			app.James.Delete(account);
 			app.James.Add(account);
 			//Assert.IsTrue(app.James.Verify(account));
 			app.Registration.Register(account);
-
 		}
 
 		[TestFixtureTearDown]
 		public void RestoreConfig()
 		{
-			app.FTP.RestoreBackupFile("/config_inc.php");
-			
+			app.FTP.RestoreBackupFile("/config_inc.php");			
 		}
 
 	}

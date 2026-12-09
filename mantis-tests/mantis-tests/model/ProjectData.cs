@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace mantis_tests
 {
@@ -20,18 +22,13 @@ namespace mantis_tests
 			Name = name;
 		}
 		
-		public string Name { get; set; }
-
-		
-		public string State { get; set; }
-
-		
+		public string Name { get; set; }		
+		public string State { get; set; }		
 		public string Inherit_global { get; set; }
 		public string View_state { get; set; }
 		public string Description { get; set; }
-
-
-		public string Id { get; set; }		
+		public string Id { get; set; }
+				
 
 		public bool Equals(ProjectData other)
 		{
@@ -49,7 +46,7 @@ namespace mantis_tests
 
 		public override string ToString()
 		{
-			return "name=" + Name + "\nHeader =" + State + "\nFooter=" + View_state;
+			return "name=" + Name + "\nId =" + Id + "\nView=" + View_state;
 		}
 
 		public int CompareTo(ProjectData other)

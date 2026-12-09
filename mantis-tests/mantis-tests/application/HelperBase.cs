@@ -40,6 +40,15 @@ namespace mantis_tests
 			}
 		}
 
+		public void ClickSubmit()
+		{
+			driver.FindElement(By.CssSelector("input[type='submit']")).Click();
+		}
+		public void OpenMainPage()
+		{
+			manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+		}
+
 
 
 	}

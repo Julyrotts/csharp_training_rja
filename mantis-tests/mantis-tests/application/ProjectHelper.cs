@@ -2,9 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Xml.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Firefox;
+using OpenQA.Selenium.Support.PageObjects;
 using OpenQA.Selenium.Support.UI;
 
 namespace mantis_tests
@@ -13,20 +18,17 @@ namespace mantis_tests
 	{
 		public ProjectHelper(ApplicationManager manager) : base(manager) { }
 
-
-		public void GoToProjectsOweview()
+		public void AddNew(ProjectData project)
 		{
-			driver.FindElement(By.XPath($"//a[contains(@href, 'manage_proj_page.php')]"));
-			driver.FindElement(By.LinkText("Проекты")).Click();
-			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+			OpenMainPage();
+			manager.Menu.GoToOweview();
+			manager.Menu.GoToProjectsOweview();
+			CreateButton();
+			FillNewProjectForm(project);
+			ClickSubmit();
+			projectCache = null;
 		}
-
-		public void GoToOweview()
-		{
-			//driver.FindElement(By.CssSelector("a[href='/mantisbt-2.29.0/manage_overview_page.php']")).Click();
-			driver.FindElement(By.LinkText("Управление")).Click();
-			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
-		}
+		
 		public void CreateButton()
 		{
 			driver.FindElement(By.XPath("//button[contains(text(), 'Создать новый проект')]")).Click();
@@ -39,6 +41,39 @@ namespace mantis_tests
 			driver.FindElement(By.Name("description")).SendKeys(project.Description);
 
 		}
+
+		private List<ProjectData> projectCache = null;
+		public List<ProjectData> GetProjectsList()
+		{
+			if (projectCache == null)
+			{
+				projectCache = new List<ProjectData>();
+				manager.Menu.GoToOweview();
+				manager.Menu.GoToProjectsOweview();			
+
+			IList<IWebElement> rows =
+			driver.FindElements(By.TagName("tbody"))[0].FindElements(By.TagName("tr"));
+				foreach (IWebElement row in rows)
+				{
+					IList<IWebElement> cells =
+				driver.FindElements(By.TagName("td"));
+					
+					String name = row.FindElements(By.TagName("td"))[0].Text;
+					String id = row.FindElements(By.TagName("td"))[0].FindElement(By.TagName("a")).GetAttribute("href");
+						
+						projectCache.Add(new ProjectData(name)
+						{ Id = CleanUpId(id) });						
+				}
+			}
+			return new List<ProjectData>(projectCache);
+		}
+
+		String CleanUpId(String id)
+		{
+			return id.Replace(" ", "").Replace("http://localhost/mantisbt-2.29.0/manage_proj_edit_page.php?project_id=", "").Trim();
+			//return id;
+		}	
+
 
 	}
 }

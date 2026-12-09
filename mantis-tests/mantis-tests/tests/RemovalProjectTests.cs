@@ -1,14 +1,45 @@
 ﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using NUnit.Framework;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+
 
 namespace mantis_tests
 {
-	[TestClass]
-	public class RemovalProjectTests
+	[TestFixture]
+	public class RemovalProjectTests : TestBase
 	{
-		[TestMethod]
-		public void TestMethod1()
+		// [TestFixtureSetUp]
+
+
+
+		[Test]
+		public void RemoveProjectTest()
 		{
+			AccountData account = new AccountData()
+			{
+				Name = "Administrator",
+				Password = "root",
+				Email = "adm@localhost.localdomain"
+			};
+
+
+			//app.James.Verify(account);
+			app.James.Delete(account);
+			app.James.Add(account);
+			//Assert.IsTrue(app.James.Verify(account));
+			app.Registration.Register(account);
+
+
 		}
+
+		//	[TestFixtureTearDown]
+
+
 	}
 }

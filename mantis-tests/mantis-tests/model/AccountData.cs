@@ -15,5 +15,20 @@ namespace mantis_tests
 		public string Password { get; set; }    //= "";
 		public string Email { get; set; }
 
+
+		/*public AccountData admin = new AccountData()
+		{
+			Name = "Administrator",
+			Password = "root",
+			Email = "adm@localhost.localdomain"
+		};
+
+		public AccountData account = new AccountData()
+		{
+			Name = "projectmaker",
+			Password = "pass",
+			Email = "projectmaker@localhost.localdomain"
+		}; */
 	}
+
 }

@@ -23,8 +23,7 @@ namespace mantis_tests
 			SubmitRegistration();
 			String url=GetConfirmationUrl(account);
 			FillPasswordForm(url, account);
-			SubmitPasswordForm();
-
+			ClickSubmit(); 
 		}
 
 		public String GetConfirmationUrl(AccountData account)
