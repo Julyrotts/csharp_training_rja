@@ -20,13 +20,9 @@ namespace mantis_tests
 		[Test]
 		public void LoadProjectTest()
 		{
-			AccountData account = new AccountData()
-			{
-				Name = "Administrator",
-				Password = "root",
-				Email = "adm@localhost.localdomain"
-			};
+			
 			SetupLogin();
+			System.Threading.Thread.Sleep(3000);
 			ProjectData project = new ProjectData()
 			{
 				Name = "Project"+ DateTime.Now,

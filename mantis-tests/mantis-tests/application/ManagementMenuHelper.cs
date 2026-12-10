@@ -16,12 +16,14 @@ namespace mantis_tests
 			driver.FindElement(By.XPath($"//a[contains(@href, 'manage_proj_page.php')]"));
 			driver.FindElement(By.LinkText("Проекты")).Click();
 			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+			System.Threading.Thread.Sleep(1000);
 		}
 
 		public void GoToOweview()
 		{
-			driver.FindElement(By.TagName("a[href='/mantisbt-2.29.0/manage_overview_page.php']")).Click();
-			//driver.FindElements(By.CssSelector("span.menu-text"))[6].Click();
+			System.Threading.Thread.Sleep(2000);
+			//driver.FindElement(By.TagName("a[href='/mantisbt-2.29.0/manage_overview_page.php']")).Click();
+			driver.FindElements(By.CssSelector("span.menu-text"))[6].Click();
 			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
 		}
 

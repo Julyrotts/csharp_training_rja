@@ -40,11 +40,11 @@ namespace mantis_tests
 			}
 		}
 
-		public void ClickSubmit()
+		public void ClickSubmit() // кнопка везде одинаковая
 		{
 			driver.FindElement(By.CssSelector("input[type='submit']")).Click();
 		}
-		public void OpenMainPage()
+		public void OpenMainPage() // общее действие
 		{
 			manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
 		}

@@ -40,6 +40,7 @@ namespace mantis_tests
 			driver.FindElement(By.Name("password")).SendKeys(account.Password);
 			ClickSubmit();			
 		}
+
 		public void Logout()
 		{
 			if (IsLoggedIn())

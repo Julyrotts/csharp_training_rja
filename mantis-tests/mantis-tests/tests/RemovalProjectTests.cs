@@ -21,21 +21,34 @@ namespace mantis_tests
 		[Test]
 		public void RemoveProjectTest()
 		{
-			AccountData account = new AccountData()
+			SetupLogin();
+			// подготовка
+			// если надо, создаем
+			if (app.Project.GetProjectsList().Count ==0)
 			{
-				Name = "Administrator",
-				Password = "root",
-				Email = "adm@localhost.localdomain"
-			};
+				ProjectData project = new ProjectData()
+				{
+					Name = "Project" + DateTime.Now,
+					Description = GenerateRandomString(10)
+				};
+				app.Project.AddNew(project);
+			}
+			//действие		
+						
+			List<ProjectData> oldProjects = app.Project.GetProjectsList(); // получить начальный список проектов
+			ProjectData toBeRemoved = oldProjects[0];
+			app.Project.Remove(toBeRemoved);
+			
+			//System.Threading.Thread.Sleep(3000);
 
+			// проверка
 
-			//app.James.Verify(account);
-			app.James.Delete(account);
-			app.James.Add(account);
-			//Assert.IsTrue(app.James.Verify(account));
-			app.Registration.Register(account);
-
-
+			List<ProjectData> newProjects = app.Project.GetProjectsList();
+			oldProjects.RemoveAt(0);
+			oldProjects.Sort();
+			newProjects.Sort();
+			Assert.AreEqual(oldProjects, newProjects);
+			Assert.AreEqual(oldProjects.Count, newProjects.Count);
 		}
 
 		//	[TestFixtureTearDown]

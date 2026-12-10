@@ -28,10 +28,30 @@ namespace mantis_tests
 			ClickSubmit();
 			projectCache = null;
 		}
-		
+
+		public void Remove(ProjectData project)
+		{
+			OpenMainPage();
+			manager.Menu.GoToOweview();
+			manager.Menu.GoToProjectsOweview();
+			IntoProject(project);
+			ClickRemove();
+			ClickSubmit();
+			projectCache = null;
+		}
+
 		public void CreateButton()
 		{
 			driver.FindElement(By.XPath("//button[contains(text(), 'Создать новый проект')]")).Click();
+		}
+		public void ClickRemove()
+		{
+			driver.FindElement(By.XPath("//button[contains(text(), 'Удалить проект')]")).Click();
+		}
+
+		public void IntoProject(ProjectData project)
+		{
+			driver.FindElements(By.TagName("tbody"))[0].FindElement(By.LinkText(project.Name)).Click();
 		}
 
 		public void FillNewProjectForm(ProjectData project)
