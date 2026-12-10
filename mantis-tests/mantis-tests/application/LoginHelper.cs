@@ -12,17 +12,7 @@ namespace mantis_tests
 	public class LoginHelper : HelperBase
 	{
 		public LoginHelper(ApplicationManager manager) : base(manager) { }
-
-		/*public void Login(AccountData account)
-		{
-			OpenMainPage();
-			driver.FindElement(By.Name("username")).SendKeys(account.Name);
-			ClickSubmit();
-			driver.FindElement(By.Name("password")).SendKeys(account.Password);
-			ClickSubmit();
-			return;
-		} */
-
+		
 		public void Login(AccountData account)
 		{
 
@@ -46,8 +36,7 @@ namespace mantis_tests
 			if (IsLoggedIn())
 			{
 				driver.FindElement(By.CssSelector("span.user-info")).Click();
-				driver.FindElement(By.XPath($"//a[contains(@href, 'logout_page.php')]")).Click();
-				//driver.FindElement(By.LinkText("Logout")).Click();
+				driver.FindElement(By.XPath($"//a[contains(@href, 'logout_page.php')]")).Click();				
 				}
 		}
 		public bool IsLoggedIn()

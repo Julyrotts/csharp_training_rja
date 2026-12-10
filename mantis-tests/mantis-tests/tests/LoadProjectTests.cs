@@ -22,7 +22,7 @@ namespace mantis_tests
 		{
 			
 			SetupLogin();
-			System.Threading.Thread.Sleep(3000);
+			System.Threading.Thread.Sleep(1000);
 			ProjectData project = new ProjectData()
 			{
 				Name = "Project"+ DateTime.Now,

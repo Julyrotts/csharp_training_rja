@@ -19,12 +19,12 @@ namespace mantis_tests
 			System.Threading.Thread.Sleep(1000);
 		}
 
-		public void GoToOweview()
+		public void GoToOwerview()
 		{
-			System.Threading.Thread.Sleep(2000);
+			System.Threading.Thread.Sleep(1000);
 			//driver.FindElement(By.TagName("a[href='/mantisbt-2.29.0/manage_overview_page.php']")).Click();
-			driver.FindElements(By.CssSelector("span.menu-text"))[6].Click();
-			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+			//driver.FindElement(By.XPath($"//a[contains(@href, 'manage_overview_page.php')]"));
+			driver.FindElements(By.CssSelector("span.menu-text"))[6].Click();			
 		}
 
 

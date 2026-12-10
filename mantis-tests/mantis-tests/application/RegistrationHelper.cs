@@ -52,8 +52,6 @@ namespace mantis_tests
 			//manager.Driver.Url = "http://localhost/mantisbt-2.29.0/signup_page.php";
 			//driver.FindElement(By.LinkText("Зарегистрировать новую учетную запись")).Click();
 			driver.FindElement(By.CssSelector("a[href='signup_page.php']")).Click();
-
-
 			// http://localhost/mantisbt-2.29.0/signup_page.php
 		}
 

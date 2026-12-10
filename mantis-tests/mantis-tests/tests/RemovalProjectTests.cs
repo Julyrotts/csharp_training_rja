@@ -22,6 +22,7 @@ namespace mantis_tests
 		public void RemoveProjectTest()
 		{
 			SetupLogin();
+			System.Threading.Thread.Sleep(1000);
 			// подготовка
 			// если надо, создаем
 			if (app.Project.GetProjectsList().Count ==0)

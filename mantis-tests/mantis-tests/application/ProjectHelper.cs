@@ -20,8 +20,8 @@ namespace mantis_tests
 
 		public void AddNew(ProjectData project)
 		{
-			OpenMainPage();
-			manager.Menu.GoToOweview();
+			//OpenMainPage();
+			manager.Menu.GoToOwerview();
 			manager.Menu.GoToProjectsOweview();
 			CreateButton();
 			FillNewProjectForm(project);
@@ -31,8 +31,8 @@ namespace mantis_tests
 
 		public void Remove(ProjectData project)
 		{
-			OpenMainPage();
-			manager.Menu.GoToOweview();
+			//OpenMainPage();
+			manager.Menu.GoToOwerview();
 			manager.Menu.GoToProjectsOweview();
 			IntoProject(project);
 			ClickRemove();
@@ -68,7 +68,7 @@ namespace mantis_tests
 			if (projectCache == null)
 			{
 				projectCache = new List<ProjectData>();
-				manager.Menu.GoToOweview();
+				manager.Menu.GoToOwerview();
 				manager.Menu.GoToProjectsOweview();			
 
 			IList<IWebElement> rows =
