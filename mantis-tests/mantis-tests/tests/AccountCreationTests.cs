@@ -27,13 +27,36 @@ namespace mantis_tests
 		}
 
 		[Test]
-		public void TestAccountRegistration()
+		public void JamesTestAccountRegistration()
 		{
 			AccountData account = new AccountData()
 			{
 				Name = "projectmaker",
 				Password = "pass",
 				Email = "projectmaker@localhost.localdomain" };
+
+			//	app.Admin.DeleteAccount(account);
+
+			//app.James.Verify(account);
+			app.James.Delete(account);
+			app.James.Add(account);
+			//Assert.IsTrue(app.James.Verify(account));
+			app.Registration.Register(account);
+		}
+
+		[Test]
+		public void AdminTestAccountRegistration()
+		{
+			AccountData account = new AccountData()
+			{
+				Name = "projectmaker",
+				Password = "pass",
+				Email = "projectmaker@localhost.localdomain"
+			};
+			List<AccountData> oldAccounts = app.Admin.GetAllAccounts(); // получить начальный список учеток
+			AccountData existAccount =oldAccounts.Find(x=> x.Name==account.Name);
+			if (existAccount != null)
+			{	app.Admin.DeleteAccount(existAccount);	}
 
 			//app.James.Verify(account);
 			app.James.Delete(account);

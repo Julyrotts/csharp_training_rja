@@ -25,7 +25,7 @@ namespace   mantis_tests
 		private ApplicationManager() // инициализация полей, которые перечислены выше
 		{
 			driver = new FirefoxDriver();
-			baseURL = "http://localhost";
+			baseURL = "http://localhost/mantisbt-2.29.0";
 			Registration = new RegistrationHelper(this);
 			FTP = new FtpHelper(this);
 			James = new JamesHelper(this);
@@ -33,6 +33,8 @@ namespace   mantis_tests
 			Project = new ProjectHelper(this);
 			Login = new LoginHelper(this);
 			Menu = new ManagementMenuHelper(this);
+			Admin = new AdminHelper(this, baseURL);
+			API = new API_Helper(this);
 		}
 
 
@@ -43,7 +45,7 @@ namespace   mantis_tests
 			{
 				ApplicationManager newInstance = new ApplicationManager();
 				//newInstance.Navigator.GoToHomePage();
-				newInstance.driver.Url = "http://localhost/mantisbt-2.29.0/login_page.php";
+				newInstance.driver.Url = newInstance.baseURL + "/login_page.php";
 				app.Value = newInstance;
 
 			}
@@ -58,6 +60,8 @@ namespace   mantis_tests
 		public ProjectHelper Project { get; set; }
 		public LoginHelper Login { get; set; }
 		public ManagementMenuHelper Menu { get; set; }
+		public AdminHelper Admin { get; set; }
+		public API_Helper API { get; set; }
 
 		/*public void ClickSubmit()
 		{
