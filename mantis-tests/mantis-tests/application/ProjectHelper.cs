@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -87,6 +88,40 @@ namespace mantis_tests
 			}
 			return new List<ProjectData>(projectCache);
 		}
+
+
+		/*public List<ProjectData> SOAPGetProjectsList()
+		{
+			List<ProjectData> projectList = new List<ProjectData>();
+
+			mc_projects_get_user_accessible
+			Mantis.MantisConnectPortTypeClient project = new Mantis.MantisConnectPortTypeClient();
+			Mantis.IssueData issue = new Mantis.IssueData();
+			issue.summary = issueData.Summary;
+			issue.category = issueData.Category;
+			issue.description = issueData.Description;
+			issue.project = new Mantis.ObjectRef();
+			issue.project.id = bugProject.Id;
+			client.mc_issue_add(account.Name, account.Password, issue);
+
+			IList<IWebElement> rows =
+				driver.FindElements(By.TagName("tbody"))[0].FindElements(By.TagName("tr"));
+				foreach (IWebElement row in rows)
+				{
+					IList<IWebElement> cells =
+				driver.FindElements(By.TagName("td"));
+
+					String name = row.FindElements(By.TagName("td"))[0].Text;
+					String id = row.FindElements(By.TagName("td"))[0].FindElement(By.TagName("a")).GetAttribute("href");
+
+					projectCache.Add(new ProjectData(name)
+					{ Id = CleanUpId(id) });
+				}	
+			return projectList;
+		} */
+
+
+
 
 		String CleanUpId(String id)
 		{

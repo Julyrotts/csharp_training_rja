@@ -28,7 +28,17 @@ namespace mantis_tests
 		public string View_state { get; set; }
 		public string Description { get; set; }
 		public string Id { get; set; }
-				
+		public int IntId
+		{
+			get
+			{
+				int IntId = Int32.Parse(Id);
+				return IntId;
+			}
+
+			set { IntId = value; }
+		}
+
 
 		public bool Equals(ProjectData other)
 		{

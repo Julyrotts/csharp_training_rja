@@ -44,8 +44,47 @@ namespace mantis_tests
 		
 		}
 
-	//	[TestFixtureTearDown]
-		
+		[Test]
+		public void SOAPLoadProjectTest()
+		{
+
+			SetupLogin();
+			System.Threading.Thread.Sleep(1000);
+			ProjectData project = new ProjectData()
+			{
+				Name = "SOAPProject",
+				Description = "SOAP Description"
+			};
+			AccountData account = new AccountData()
+			{
+				Name = "Administrator",
+				Password = "root",
+			};
+
+			//Mantis.ProjectData[] SOAPProjects = app.API.SOAPGetProjects(account); // SOAP получить начальный список проектов
+			List<ProjectData> oldSOAPProjects = app.API.SOAPGetProjectsList(account); // преобразованный SOAP получить начальный список проектов
+			ProjectData existProject = oldSOAPProjects.Find(x => x.Name == project.Name);
+			if (existProject != null)
+			{ app.API.SOAPremoveProject(account, existProject);}
+
+			oldSOAPProjects = app.API.SOAPGetProjectsList(account); // получить начальный список проектов
+			app.API.SOAPaddProject(account, project);
+			//System.Threading.Thread.Sleep(3000);
+
+			// проверка
+
+			List<ProjectData> newSOAPProjects = app.API.SOAPGetProjectsList(account);
+			oldSOAPProjects.Add(project);
+			oldSOAPProjects.Sort();
+			newSOAPProjects.Sort();
+			Assert.AreEqual(oldSOAPProjects, newSOAPProjects);
+			Assert.AreEqual(oldSOAPProjects.Count, newSOAPProjects.Count);
+
+		}
+
+
+		//	[TestFixtureTearDown]
+
 
 	}
 }
